@@ -1,0 +1,38 @@
+# Node dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Next.js build and cache
+/frontend/.next/
+/frontend/out/
+/frontend/.env.local
+/frontend/.env.development.local
+/frontend/.env.test.local
+/frontend/.env.production.local
+
+# Backend build and dev
+/backend/dist/
+/backend/node_modules/
+/backend/.env
+/backend/prisma/dev.db
+/backend/prisma/dev.db-journal
+
+# Debug logs and logs
+*.log
+.system_generated/
+logs/
+.DS_Store
+.env
+.env.local
+
+# IDE configurations
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

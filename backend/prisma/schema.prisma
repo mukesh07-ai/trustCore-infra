@@ -1,0 +1,77 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Lead {
+  id           Int      @id @default(autoincrement())
+  name         String
+  phone        String
+  email        String?
+  interestedIn String   // 'residential' | 'commercial' | 'both'
+  developer    String   // 'Gaur' | 'Bhutani' | 'Nirala' | 'M3M' | 'any'
+  budget       String   // '<50L' | '50L-1Cr' | '1Cr-2Cr' | '2Cr+' | 'flexible'
+  message      String?  @db.Text
+  source       String   // 'homepage' | 'project-detail' | 'contact' | 'modal' | 'blog'
+  projectSlug  String?
+  utmSource    String?
+  utmMedium    String?
+  utmCampaign  String?
+  status       String   @default("new") // 'new' | 'contacted' | 'spam'
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Project {
+  id              Int      @id @default(autoincrement())
+  slug            String   @unique
+  name            String
+  developer       String   // 'Gaur' | 'Bhutani' | 'Nirala' | 'M3M'
+  type            String   // 'residential' | 'commercial'
+  subTypes        String   // comma-separated list, e.g. "2BHK,3BHK"
+  location        String
+  area            String   // e.g. "Greater Noida West"
+  city            String   // e.g. "Noida"
+  priceMin        Float
+  priceMax        Float?
+  currency        String   @default("INR")
+  priceLabel      String   // e.g. "Starting ₹45 Lakh*"
+  status          String   // 'New Launch' | 'Ongoing' | 'Ready to Move' | 'Completed'
+  rera            String   // registration code or 'N/A'
+  possession      String   // e.g. "December 2026"
+  totalUnits      Int?
+  landArea        String?
+  coverImage      String
+  gallery         String   @db.Text // newline or comma-separated list
+  highlights      String   @db.Text // newline-separated list
+  amenities       String   @db.Text // newline-separated list
+  description     String   @db.Text
+  metaTitle       String
+  metaDescription String   @db.Text
+  featured        Boolean  @default(false)
+  isHot           Boolean  @default(false)
+  isNew           Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model BlogPost {
+  id              Int      @id @default(autoincrement())
+  slug            String   @unique
+  title           String
+  content         String   @db.Text
+  coverImage      String
+  excerpt         String   @db.Text
+  category        String   // 'buying-guide' | 'market-update' | 'trends'
+  readTime        String   // e.g. "5 min read"
+  author          String   @default("TrustCore Team")
+  date            String   // formatted date text, e.g. "June 15, 2025"
+  metaTitle       String?
+  metaDescription String?  @db.Text
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
